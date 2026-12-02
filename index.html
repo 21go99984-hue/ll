@@ -357,22 +357,20 @@ $('#admbtn').onclick=()=>{
   ask($('#admslot'),'Log in',async pw=>{
     if(!await rpc('gb_admin_check',{p_pw:pw}))throw new Error('Wrong password.');
     gbAdmin=pw;$('#admslot').replaceChildren();$('#admbtn').textContent='Admin off';formMode();await gbLoad(gbPage)})};
-/* bgm: starts on the first touch or click (browsers block silent autoplay) */
-{const TR=['music/bgm.mp3','music/02.mp3'],au=new Audio(),btn=$('#snd');
- let ti=0,want=true,errs=0;
+/* bgm: starts on the first tap or click (browsers block silent autoplay; iOS ignores pointerdown) */
+{const SRC='music/bgm.mp3',au=new Audio(),btn=$('#snd');
+ let want=true;
  try{want=localStorage.getItem('snd')!=='off'}catch(e){}
- au.volume=.5;au.preload='auto';au.src=TR[0];
- const label=()=>{btn.textContent=want?'sound on':'sound off'};
+ au.volume=.5;au.preload='auto';au.loop=true;au.src=SRC;
+ const label=()=>{btn.textContent=au.error?'no sound':want?'sound on':'sound off'};
  const save=()=>{try{localStorage.setItem('snd',want?'on':'off')}catch(e){}};
- const play=()=>{const p=au.play();if(p)p.catch(()=>{})};
- au.onended=()=>{ti=(ti+1)%TR.length;au.src=TR[ti];if(want)play()};
- au.onerror=()=>{if(++errs<TR.length){ti=(ti+1)%TR.length;au.src=TR[ti];if(want)play()}};
- au.onplaying=()=>{errs=0};
- const evs=['pointerdown','touchend','click','keydown'];
- const first=e=>{if(e.target.closest&&e.target.closest('#snd'))return;stop();if(want)play()};
+ const evs=['touchend','click','keydown'];
  const stop=()=>evs.forEach(n=>removeEventListener(n,first,true));
+ const start=()=>{const p=au.play();if(p&&p.then)p.then(그만).catch(()=>{});else stop()};
+ const first=e=>{if(e.target.closest&&e.target.closest('#snd'))return;if(want)start();else stop()};
+ au.onerror=label;au.onplaying=label;
  evs.forEach(n=>addEventListener(n,first,true));
- btn.onclick=()=>{want=!want;save();stop();if(want)play();else au.pause();label()};
+ btn.onclick=()=>{want=!want;save();if(want){au.load();start()}else{au.pause();stop()}label()};
  label();}
 </script>
 </body>

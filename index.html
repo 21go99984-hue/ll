@@ -150,7 +150,7 @@ footer b{display:block;font-family:'Pinyon Script',cursive;font-weight:400;font-
   <p class="kick"><b>PAIR OF THE ISSUE</b> <span>| 2 DEC, 2026</span></p>
   <h1>Two Architects Are Quiet But They Have Secrets To Keep And Walls To Build</h1>
   <figure style="margin:0"><div class="photo" id="hero"></div><div class="handle"><button type="button" id="snd" aria-label="Toggle music">sound on</button></div></figure>
-  <p class="deck">Ryeong and Seong meet on the site of a half-built museum.</p>
+  <p class="deck">여기에 진솔이 소갯말을 적으면 돼</p>
   <hr class="rule">
   <nav class="cats" aria-label="Categories">
     <a href="#pair" style="--i:0">Pair</a>
@@ -161,8 +161,8 @@ footer b{display:block;font-family:'Pinyon Script',cursive;font-weight:400;font-
 
 <!-- PAIR -->
 <section class="view" id="v-pair" hidden>
-  <p class="kick"><b>WHO’S THAT GIRL?</b> <span>| The Pair</span></p>
-  <h1>Ryeong And Seong Are Not What They Seem</h1>
+  <p class="kick"><b>WHO’S THAT?</b> <span>| 견남매 영문명</span></p>
+  <h1>I Love U</h1>
   <div id="profiles" style="margin-top:14px"></div>
 </section>
 
@@ -194,14 +194,13 @@ footer b{display:block;font-family:'Pinyon Script',cursive;font-weight:400;font-
 
 <script>
 const $=s=>document.querySelector(s);
-/* ✎ 이미지: 파일 경로나 data URL을 넣으면 사진 칸이 채워집니다 */
-const HERO='';
-const DEFCAP='Explore the archive, ©2026 brokenglasses'; /* ✎ 사진별 설명문은 GAL의 cap에 적으세요 (비우면 이 문구) */
-const GAL=[{src:'',cap:''},{src:'',cap:''},{src:'',cap:''},{src:'',cap:''},{src:'',cap:''},{src:'',cap:''},{src:'',cap:''},{src:'',cap:''}];
+/* ✎ 이미지: 파일명 기입하면 돼 */
+const HERO='img/main.jpg';
+const DEFCAP='Explore the archive, ©2026 brokenglasses'; /* ✎ 사진별 설명문은 GAL의 cap에 적으세요, 사실 안 적어도 되긴 해 */
+const GAL=[{src:'img/01.jpg',cap:''},{src:'img/02.jpg',cap:''},{src:'img/03.jpg',cap:''},{src:'img/04.jpg',cap:''},{src:'img/05.jpg',cap:''},{src:'img/06.jpg',cap:''},{src:'img/07.jpg',cap:''},{src:'img/08.jpg',cap:''}];
 const P=[
- {n:'Ryeong',b:'Born December 4, 1989',p:'유명 건축가인 아버지와 시인 어머니 밑에서 태어난 무남독녀의 건축 디자이너. 태어날 적부터 옳고 그름을 잘 가리지 못해 월등히 자란 순간마저 범법 행위에 무감하다. 조용하고 초연한 것에 비해 몹쓸 취미를 가지고 있다. 이를테면 살인자의 공범이자 조력자처럼.',src:''},
- {n:'Seong',b:'Born June 28, 1990',p:'부모의 관심 밖에서 자란 고아이자 유명 건축 사무소 산하의 무명 건축가. 기저에 애정받고 싶음이 깔려 있지만, 잘못된 방법으로 발산해 살인과 폭력을 동반하게 된다. 심장에 구멍이 뚫린 것처럼 늘 공허한 사람, 유년 시절에 채워지지 못한 헤픈 마음을 안고 산다.',src:''}];
-const D=['너는 예술가고 나는 사상가야.','한 영혼이 말하는 동안 다른 영혼은 울고 있었다.','이 세상의 함정이란 죄를 짓는 길이었다.'];
+ {n:'Ryeong',b:'Born December 4, 1989',p:'유명 건축가인 아버지와 시인 어머니 밑에서 태어난 무남독녀의 건축 디자이너. 태어날 적부터 옳고 그름을 잘 가리지 못해 월등히 자란 순간마저 범법 행위에 무감하다. 조용하고 초연한 것에 비해 몹쓸 취미를 가지고 있다. 이를테면 살인자의 공범이자 조력자처럼.',src:'img/girl.jpg'},
+ {n:'Seong',b:'Born June 28, 1990',p:'부모의 관심 밖에서 자란 고아이자 유명 건축 사무소 산하의 무명 건축가. 기저에 애정받고 싶음이 깔려 있지만, 잘못된 방법으로 발산해 살인과 폭력을 동반하게 된다. 심장에 구멍이 뚫린 것처럼 늘 공허한 사람, 유년 시절에 채워지지 못한 헤픈 마음을 안고 산다.',src:'img/boy.jpg'}];
 
 function ph(box,src,label){if(src){const i=new Image();i.src=src;i.alt=label||'';box.append(i)}}
 ph($('#hero'),HERO,'');
@@ -211,7 +210,7 @@ $('#profiles').append(...P.map(p=>{
   a.querySelector('.photo b').textContent=p.n;a.querySelector('.kick span').textContent='| '+p.b;
   a.querySelector('h2').textContent=p.n;a.querySelector('.bio').textContent=p.p;
   ph(a.querySelector('.photo'),p.src,p.n);return a}));
-/* gallery dial: endless horizontal loop, snaps to center */
+
 const dial=(()=>{
   const st=$('#dial'),CAP=88,N=GAL.length;
   let pos=0,target=0,vel=0,drag=false,lx=0,lt=0,moved=0,w0=60,step=78,extra=46,pxu=120,raf=0,last=0,shown=-1,wt=0;
@@ -271,7 +270,7 @@ const dial=(()=>{
 })();
 
 
-/* views + menu */
+
 const V=['home','pair','gallery','guestbook'],bg=$('#bg'),menu=$('#menu');
 function setMenu(o){menu.classList.toggle('open',o);$('#scrim').classList.toggle('open',o);bg.setAttribute('aria-expanded',o)}
 bg.onclick=()=>setMenu(!menu.classList.contains('open'));
@@ -299,7 +298,7 @@ async function rpc(fn,args){
 const note=m=>{$('#gstat').textContent=m||''};
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function btn(label,fn){const b=el('button','',label);b.type='button';b.onclick=fn;return b}
-/* area undefined = password field, otherwise a textarea prefilled with area */
+
 function ask(slot,label,run,area){
   const f=el('form'),ta=area!==undefined,i=ta?el('textarea'):el('input');
   if(!ta){i.type='password';i.placeholder='Password';i.autocomplete='off'}else i.value=area;

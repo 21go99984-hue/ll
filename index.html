@@ -358,7 +358,7 @@ $('#admbtn').onclick=()=>{
     if(!await rpc('gb_admin_check',{p_pw:pw}))throw new Error('Wrong password.');
     gbAdmin=pw;$('#admslot').replaceChildren();$('#admbtn').textContent='Admin off';formMode();await gbLoad(gbPage)})};
 /* bgm: starts on the first touch or click (browsers block silent autoplay) */
-{const TR=['music/01.mp3','music/02.mp3'],au=new Audio(),btn=$('#snd');
+{const TR=['music/bgm.mp3','music/02.mp3'],au=new Audio(),btn=$('#snd');
  let ti=0,want=true,errs=0;
  try{want=localStorage.getItem('snd')!=='off'}catch(e){}
  au.volume=.5;au.preload='auto';au.src=TR[0];

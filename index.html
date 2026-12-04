@@ -311,7 +311,7 @@ function route(){
   menu.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page')});
   setMenu(false);window.scrollTo(0,0);if(h==='gallery')dial.layout();if(h==='guestbook')gbLoad(gbPage);
 }
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);
 
 /* guestbook: Supabase (rpc) + owner mode */
 const SB_URL='https://infjpjrnozozodntbtiy.supabase.co',SB_KEY='sb_publishable_unEJF0ynZDdDh9YpjQU_VQ_i7dT_5Fi',GB_SIZE=5,OWNER='태희';
@@ -400,6 +400,8 @@ $('#admbtn').onclick=()=>{
  evs.forEach(n=>addEventListener(n,first,true));
  btn.onclick=()=>{want=!want;save();if(want){au.load();start()}else{au.pause();stop()}label()};
  label();}
+/* run the first route only after everything above is declared (direct #guestbook links need gbPage etc.) */
+route();
 </script>
 </body>
 </html>
